@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>دراسة أسعار طاولة الرفع الكهربائية - Topcon AIT-350W Class</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 7mm 9mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 8.6pt;
+      line-height: 1.34;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Header Banner */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 9px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #2563eb;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-size: 11.8pt;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .header .sub {
+      font-size: 8.0pt;
+      color: #cbd5e1;
+      direction: ltr;
+      text-align: right;
+    }
+    .header-meta {
+      text-align: left;
+      direction: ltr;
+      font-size: 7.5pt;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 9px;
+      border-radius: 5px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      white-space: nowrap;
+    }
+    .header-meta strong {
+      color: #60a5fa;
+      display: block;
+      font-size: 8.0pt;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #1d4ed8;
+      border-radius: 5px;
+      padding: 5px 7px;
+      text-align: center;
+    }
+    .kpi-label {
+      font-size: 7.5pt;
+      color: #475569;
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+    .kpi-val {
+      font-size: 11.4pt;
+      font-weight: 800;
+      color: #0f172a;
+      direction: ltr;
+    }
+    .kpi-note {
+      font-size: 6.9pt;
+      color: #64748b;
+      direction: ltr;
+    }
+
+    /* Section Headings */
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 5.5px 0 3px 0;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .sec-badge {
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 7.2pt;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      direction: ltr;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 4px;
+      font-size: 7.8pt;
+    }
+    th {
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: right;
+      padding: 3.5px 6px;
+      border: 1px solid #334155;
+      font-size: 7.6pt;
+    }
+    td {
+      padding: 2.8px 6px;
+      border: 1px solid #cbd5e1;
+      vertical-align: middle;
+      text-align: right;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .price-cell {
+      font-weight: 700;
+      color: #1d4ed8;
+      white-space: nowrap;
+      direction: ltr;
+      text-align: center;
+      font-size: 8.2pt;
+    }
+    .price-cell.usd {
+      color: #047857;
+    }
+    .total-row td {
+      background: #eff6ff !important;
+      font-weight: 700;
+      border-top: 2px solid #1d4ed8;
+      color: #0f172a;
+    }
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .muted {
+      color: #475569;
+      font-size: 7.3pt;
+    }
+
+    /* Warning / Engineering Notes Callout */
+    .alert-box {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-right: 4px solid #d97706;
+      border-radius: 5px;
+      padding: 5px 9px;
+      margin-top: 4px;
+    }
+    .alert-title {
+      font-size: 8.4pt;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 3px;
+    }
+    .alert-list {
+      padding-right: 15px;
+      font-size: 7.6pt;
+      color: #78350f;
+      line-height: 1.35;
+    }
+    .alert-list li {
+      margin-bottom: 2px;
+    }
+
+    /* Comparison Strip */
+    .compare-strip {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-right: 4px solid #16a34a;
+      border-radius: 5px;
+      padding: 5px 9px;
+      margin-top: 5px;
+      font-size: 7.9pt;
+      color: #14532d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .compare-strip .badge-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+      font-size: 7.8pt;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.0pt;
+      color: #64748b;
+    }
+
+    /* Page 2 & Verified Links Styling */
+    .page-2 {
+      page-break-before: always;
+      break-before: page;
+    }
+    .sec-badge.global {
+      background: #047857;
+    }
+    .sec-badge.medical {
+      background: #5b21b6;
+    }
+    .link-cell {
+      text-align: center !important;
+      vertical-align: middle;
+      padding: 3px 5px;
+    }
+    a.buy-btn {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-weight: 700;
+      font-size: 7.4pt;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    a.buy-btn.global {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #6ee7b7;
+    }
+    a.buy-btn.medical {
+      background: #f5f3ff;
+      color: #5b21b6;
+      border-color: #c4b5fd;
+    }
+    a.domain-link {
+      color: #475569;
+      font-size: 6.9pt;
+      text-decoration: none;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: block;
+      margin-top: 1px;
+    }
+    a.vendor-link {
+      color: #1d4ed8;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+    a.vendor-link.usd {
+      color: #047857;
+    }
+    .vendor-col {
+      vertical-align: middle;
+    }
+    .vendor-col .buy-btn {
+      margin-top: 3px;
+      padding: 1.5px 6px;
+      font-size: 6.9pt;
+    }
+    .spec-url-cell {
+      vertical-align: middle;
+      padding: 3.5px 6px;
+    }
+    .spec-line {
+      font-size: 7.7pt;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    a.full-url {
+      display: block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 6.6pt;
+      line-height: 1.25;
+      color: #1d4ed8;
+      text-decoration: underline;
+      word-break: break-all;
+      background: #f8fafc;
+      border: 1px solid #dbeafe;
+      border-radius: 3px;
+      padding: 2px 5px;
+    }
+    a.full-url.global {
+      color: #047857;
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    a.full-url.medical {
+      color: #5b21b6;
+      background: #faf5ff;
+      border-color: #ddd6fe;
+    }
+
+    /* Clickable prices + micro source badges + Page 2 price pills */
+    a.price-link {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .price-sources {
+      display: block;
+      margin-top: 1px;
+      font-size: 6.2pt;
+      font-weight: 600;
+      line-height: 1.15;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .price-sources a {
+      color: #2563eb;
+      text-decoration: none;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 3px;
+      padding: 0.5px 3.5px;
+      margin: 0 1px;
+      display: inline-block;
+    }
+    .price-sources.usd a {
+      color: #047857;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .vendor-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 1.5px;
+    }
+    .price-pill {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 6.3pt;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 0.5px 4px;
+      white-space: nowrap;
+    }
+    .price-pill.egp {
+      color: #1e40af;
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .price-pill.usd {
+      color: #065f46;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .price-pill.med {
+      color: #5b21b6;
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+    }
+
+    /* Compact Page 2 spacing so all 15 full URLs + price badges + checklist fit on 1 A4 page */
+    .page-2 .header {
+      padding: 5.5px 12px;
+      margin-bottom: 3.5px;
+    }
+    .page-2 .sec-title {
+      margin: 3.5px 0 2px 0;
+      font-size: 8.7pt;
+    }
+    .page-2 table {
+      margin-bottom: 2px;
+    }
+    .page-2 th {
+      padding: 2.2px 6px;
+      font-size: 7.3pt;
+    }
+    .page-2 .vendor-col {
+      padding: 1.8px 5px;
+      line-height: 1.15;
+    }
+    .page-2 .vendor-col .buy-btn {
+      margin-top: 0;
+      padding: 0.5px 5px;
+      font-size: 6.3pt;
+    }
+    .page-2 .spec-url-cell {
+      padding: 1.8px 5px;
+    }
+    .page-2 .spec-line {
+      font-size: 7.15pt;
+      margin-bottom: 1px;
+      line-height: 1.18;
+    }
+    .page-2 a.full-url {
+      font-size: 6.0pt;
+      line-height: 1.14;
+      padding: 1px 4px;
+    }
+    .page-2 .alert-box {
+      padding: 3.5px 8px;
+      margin-top: 3.5px;
+      break-inside: avoid;
+    }
+    .page-2 .alert-title {
+      font-size: 7.8pt;
+      margin-bottom: 1px;
+    }
+    .page-2 .alert-list {
+      font-size: 7.1pt;
+      line-height: 1.22;
+    }
+    .page-2 .alert-list li {
+      margin-bottom: 0.5px;
+    }
+    .page-2 .footer {
+      margin-top: 3px;
+      padding-top: 2.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h1>دراسة الأسعار والتكلفة — طاولة الرفع الكهربائية <span class="ltr">(Electric Lift Table)</span></h1>
+      <div class="sub">Topcon AIT-350W Equivalent &bull; Dual-Motor 3-Stage Heavy-Duty Column Frame</div>
+    </div>
+    <div class="header-meta">
+      <strong>DOC: AIT350W-PRICE-01</strong>
+      Date: 2026-11-29<br/>
+      Page 1 / 2 &bull; Live Links
+    </div>
+  </div>
+
+  <!-- 4 Spec KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">الحمولة القصوى | Load</div>
+      <div class="kpi-val">100 kg</div>
+      <div class="kpi-note">(Class: 100–136 kg / 300 lbs)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">شوط الحركة | Stroke</div>
+      <div class="kpi-val">66 cm</div>
+      <div class="kpi-note">(660 mm Dual-Spindle)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">أقل ارتفاع | Min Height</div>
+      <div class="kpi-val">58 cm</div>
+      <div class="kpi-note">(580–584 mm ADA Wheelchair)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">أقصى ارتفاع | Max Height</div>
+      <div class="kpi-val">124 cm</div>
+      <div class="kpi-note">(1240–1245 mm Extended)</div>
+    </div>
+  </div>
+
+  <!-- Section 1: Egypt Market -->
+  <div class="sec-title">
+    <span class="sec-badge">01 / EGP</span>
+    <span>أسعار السوق المصري (بالجنيه المصري — محلي ومستورد جاهز)</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 26%;">الفئة / المورّد (مصر)</th>
+        <th style="width: 48%;">المواصفات الهندسية المطابقة</th>
+        <th style="width: 26%; text-align: center;">السعر التقديري ورابط المصدر (EGP)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="vendor-link" href="https://www.ergodeskegypt.com/">ErgoDesk Egypt</a><br/><span class="muted">فئة <span class="ltr">Professional</span> (شاسيه موتورين)</span></td>
+        <td>موتورين متزامنين، لوحة تحكم بذاكرة، مدى ارتفاع احترافي <span class="muted">(يتطلب التأكد من كونها <span class="ltr">3-Stage</span>)</span></td>
+        <td class="price-cell">
+          <a class="price-link" href="https://www.ergodeskegypt.com/">10,500 – 17,650 ج.م</a>
+          <span class="price-sources"><a href="https://www.ergodeskegypt.com/">ErgoDesk &#8599;</a></span>
+        </td>
+      </tr>
+      <tr>
+        <td><a class="vendor-link" href="https://zansetups.com/products/double-standing-motorized-desk">Zan Setups / Brachi</a><br/><span class="muted">شاسيه 3 مراحل موتورين</span></td>
+        <td>3 مراحل، حمل <span class="ltr">100–120 kg</span>، مدى <span class="ltr">~58–124 cm</span>، مستشعر <span class="ltr">Anti-Collision</span> <span class="muted">(شاسيه فقط أو كامل)</span></td>
+        <td class="price-cell">
+          <a class="price-link" href="https://zansetups.com/products/double-standing-motorized-desk">18,500 – 24,000 ج.م</a>
+          <span class="price-sources"><a href="https://zansetups.com/products/double-standing-motorized-desk">Zan Setups &#8599;</a></span>
+        </td>
+      </tr>
+      <tr>
+        <td><a class="vendor-link" href="https://arkanfurniture.net/product-tag/dual-motor-desk/">Arkan</a> / <a class="vendor-link" href="https://www.flaketech.net/products/double-motor">FlakeTech</a> / <a class="vendor-link" href="https://www.noon.com/egypt-en/flexispot-standing-desk-dual-motor-3-stages-electric-stand-up-desk-180cmx75cm-height-adjustable-desk-home-office-desk-white-frame-white-desktop/ZBA2E43262FAE498E4378Z/p/">Noon</a><br/><span class="muted">طاولة كاملة 3 مراحل ثقيلة</span></td>
+        <td>حمل <span class="ltr">100–160 kg</span>، مدى <span class="ltr">~58–125/130 cm</span>، ضوضاء &lt;<span class="ltr">50dB</span>، مزودة بقرصة جاهزة وضمان محلي</td>
+        <td class="price-cell">
+          <a class="price-link" href="https://www.flaketech.net/products/double-motor">25,000 – 30,000+ ج.م</a>
+          <span class="price-sources"><a href="https://www.flaketech.net/products/double-motor">FlakeTech &#8599;</a><a href="https://arkanfurniture.net/product-tag/dual-motor-desk/">Arkan &#8599;</a><a href="https://www.noon.com/egypt-en/flexispot-standing-desk-dual-motor-3-stages-electric-stand-up-desk-180cmx75cm-height-adjustable-desk-home-office-desk-white-frame-white-desktop/ZBA2E43262FAE498E4378Z/p/">Noon &#8599;</a></span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Section 2: Global / USD Market -->
+  <div class="sec-title">
+    <span class="sec-badge">02 / USD</span>
+    <span>الأسعار العالمية والاستيراد المباشر (بالدولار الأمريكي — قبل الشحن والجمارك)</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 26%;">الخيار / المصدر العالمي</th>
+        <th style="width: 48%;">التفاصيل الفنية والتجارية</th>
+        <th style="width: 26%; text-align: center;">السعر التقديري ورابط المصدر (USD)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>شاسيه مصنع جملة <span class="ltr">(<a class="vendor-link usd" href="https://loctek.en.alibaba.com/productgrouplist-808095205/Dual_Motor.html">Alibaba</a>)</span></strong><br/><span class="muted ltr">3-Stage Dual-Motor Frame</span></td>
+        <td>حمل <span class="ltr">100–120 kg</span>، مدى <span class="ltr">58–124 cm</span>، مضاد تصادم، أقل كمية طلب <span class="ltr">(MOQ 1–10)</span></td>
+        <td class="price-cell usd">
+          <a class="price-link" href="https://loctek.en.alibaba.com/productgrouplist-808095205/Dual_Motor.html">$85 – $160</a>
+          <span class="price-sources usd"><a href="https://loctek.en.alibaba.com/productgrouplist-808095205/Dual_Motor.html">Alibaba &#8599;</a><a href="https://m.made-in-china.com/product/3-Stage-Dual-Motor-Electric-Standing-Desk-Frame-High-Loading-Capacity-Extended-Height-Range-2275810375.html">MIC &#8599;</a></span>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>طقم <span class="ltr">OEM (Jiecang / <a class="vendor-link usd" href="https://loctek.en.alibaba.com/productgrouplist-808095205/Dual_Motor.html">Loctek</a>)</span></strong><br/><span class="muted ltr">Industrial Actuator Kit</span></td>
+        <td>عمودين 3 مراحل + <span class="ltr">Control Box</span> + لوحة تحكم بـ 4 أوضاع ذاكرة</td>
+        <td class="price-cell usd">
+          <a class="price-link" href="https://loctek.en.alibaba.com/productgrouplist-808095205/Dual_Motor.html">$110 – $180</a>
+          <span class="price-sources usd"><a href="https://loctek.en.alibaba.com/productgrouplist-808095205/Dual_Motor.html">Loctek OEM &#8599;</a></span>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>شاسيه تجزئة <span class="ltr">(<a class="vendor-link usd" href="https://www.flexispot.com/electric-height-adjustable-desk-3-stagec-leg-option-e7">FlexiSpot E7 Class</a>)</span></strong></td>
+        <td>حمل <span class="ltr">125 kg</span>، مدى <span class="ltr">58–123 cm</span>، لوحة رقمية متقدمة وضمان المصنع</td>
+        <td class="price-cell usd">
+          <a class="price-link" href="https://www.flexispot.com/electric-height-adjustable-desk-3-stagec-leg-option-e7">$250 – $400</a>
+          <span class="price-sources usd"><a href="https://www.flexispot.com/electric-height-adjustable-desk-3-stagec-leg-option-e7">FlexiSpot &#8599;</a><a href="https://eur.vevor.com/standing-desk-frame-c_42615/vevor-standing-desk-frame-dual-motor-electric-adjustable-100-180-cm-extension-length-3-memory-height-settings-stand-up-table-legs-sit-to-stand-desk-leg-riser-for-office-home-base-worksation-black-p_010586426099">VEVOR &#8599;</a></span>
+        </td>
+      </tr>
+      <tr>
+        <td><a class="vendor-link usd" href="https://hyvisionstar.en.alibaba.com/productgrouplist-815618619/Ophthalmic_Motorized_Table.html">طاولة عيون صيني 3 أجهزة</a><br/><span class="muted ltr">Alibaba Medical OEM Table</span></td>
+        <td>طاولة طبية كاملة بقرصة 3 أجهزة ومشترك كهرباء مدمج <span class="muted">(تسليم المصنع <span class="ltr">EXW/FOB</span>)</span></td>
+        <td class="price-cell usd">
+          <a class="price-link" href="https://hyvisionstar.en.alibaba.com/productgrouplist-815618619/Ophthalmic_Motorized_Table.html">$300 – $800</a>
+          <span class="price-sources usd"><a href="https://hyvisionstar.en.alibaba.com/productgrouplist-815618619/Ophthalmic_Motorized_Table.html">Alibaba &#8599;</a><a href="https://www.hongdeecorp.com/ophthalmic-motorized-table/">Hongdee &#8599;</a></span>
+        </td>
+      </tr>
+      <tr>
+        <td><a class="vendor-link usd" href="https://www.dotmed.com/listing/ophthalmology-general/topcon/ait-350w/topcon-ait-350w-wheelchair-accessible-instrument-table/5217163"><span class="ltr">Topcon AIT-350W</span> (مستعملة)</a><br/><span class="muted ltr">DOTmed / eBay Refurbished</span></td>
+        <td>طاولة توبكون أصلية مستعملة <span class="muted">(سعر وحدة التحكم <span class="ltr">120V</span> الأصلية وحدها <span class="ltr"><a class="vendor-link usd" href="https://premierop.com/topcon-table-350w-ait-control-unit-120v/">≈ $525</a></span>)</span></td>
+        <td class="price-cell usd">
+          <a class="price-link" href="https://www.dotmed.com/listing/ophthalmology-general/topcon/ait-350w/topcon-ait-350w-wheelchair-accessible-instrument-table/5217163">~$800 – $1,500</a>
+          <span class="price-sources usd"><a href="https://www.dotmed.com/listing/ophthalmology-general/topcon/ait-350w/topcon-ait-350w-wheelchair-accessible-instrument-table/5217163">DOTmed &#8599;</a><a href="https://optilanes.com/instrument-tables">Optilanes &#8599;</a></span>
+        </td>
+      </tr>
+      <tr>
+        <td><a class="vendor-link usd" href="https://topconhealthcare.com/products/tables/"><span class="ltr">Topcon AIT-350W</span> (جديدة)</a><br/><span class="muted">وكيل طبي معتمد <span class="ltr">(Quote)</span></span></td>
+        <td>شهادة أمان طبي <span class="ltr">UL/IEC 60950-1</span> + حمولة <span class="ltr">136 kg (300 lbs)</span> + ضمان رسمي</td>
+        <td class="price-cell usd">
+          <a class="price-link" href="https://topconhealthcare.com/products/tables/">$1,500 – $4,000+</a>
+          <span class="price-sources usd"><a href="https://topconhealthcare.com/products/tables/">Topcon &#8599;</a><a href="https://www.ophthalmologyweb.com/5736-Instrument-Tables/51074-AIT-350W-Adjustable-Instrument-Table/?ppim=51074_0">Specs &#8599;</a></span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Section 3: Local DIY / Workshop Build Cost -->
+  <div class="sec-title">
+    <span class="sec-badge">03 / BUILD</span>
+    <span>تقدير تكلفة التجميع والتصنيع المحلي في مصر (مطابق لمخطط AIT-350W)</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 32%;">بند التجميع المحلي (Local BOM)</th>
+        <th style="width: 42%;">التوصيف التنفيذي والورشة</th>
+        <th style="width: 26%; text-align: center;">التكلفة المقدّرة والمصدر (EGP)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. شاسيه رفع 3 مراحل بموتورين</strong></td>
+        <td>عمودين (<span class="ltr">58–124 cm</span>، حمل <span class="ltr">100–120 kg</span>) + <span class="ltr">Control Box</span> + <span class="ltr">Handset</span> + قواعد قدم ورجلاش</td>
+        <td class="price-cell">
+          <a class="price-link" href="https://zansetups.com/products/double-standing-motorized-desk">15,000 – 24,000 ج.م</a>
+          <span class="price-sources"><a href="https://zansetups.com/products/double-standing-motorized-desk">Zan &#8599;</a><a href="https://www.flaketech.net/products/double-motor">FlakeTech &#8599;</a></span>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>2. قرصة منحنية <span class="ltr">32 mm CNC</span></strong></td>
+        <td>خشب MDF مضغوط/كونتر (<span class="ltr">1499×686 mm</span>، أقواس <span class="ltr">R2800/R1911.4</span>) + شريط <span class="ltr">PVC</span> + 8 حشوات <span class="ltr">M8</span></td>
+        <td class="price-cell">2,500 – 4,500 ج.م</td>
+      </tr>
+      <tr>
+        <td><strong>3. مشترك طبي + تأريض وحزام كابلات</strong></td>
+        <td>مشترك محمّل بقاطع <span class="ltr">15A</span> + ضفيرة تأريض <span class="ltr">PE</span> واصلة للكتائف + أقفال كابلات</td>
+        <td class="price-cell">800 – 1,500 ج.م</td>
+      </tr>
+      <tr class="total-row">
+        <td><strong>الإجمالي التقديري للتجميع المحلي</strong></td>
+        <td>طاولة مطابقة تماماً لمقاسات وأبعاد <span class="ltr">AIT-350W</span> جاهزة لتشغيل 3 أجهزة عيون</td>
+        <td class="price-cell">18,500 – 30,000 ج.م</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="compare-strip">
+    <span><strong>الجدوى الاقتصادية:</strong> التجميع المحلي يوفّر أكثر من <strong>65%–80%</strong> مقارنة باستيراد طاولة Topcon جديدة.</span>
+    <span class="badge-ltr"><strong>Local: ~18.5k–30k EGP</strong> vs <strong>New Import: ~75k–200k+ EGP</strong></span>
+  </div>
+
+  <!-- Section 4: Engineering Warnings -->
+  <div class="alert-box">
+    <div class="alert-title">&#9888; تنبيهات هندسية حاسمة قبل الشراء أو التعاقد:</div>
+    <ul class="alert-list">
+      <li><strong>اشترِ شاسيه 3 مراحل <span class="ltr">(3-Stage)</span> وليس مرحلتين <span class="ltr">(2-Stage)</span>:</strong> أعمدة الـ <span class="ltr">2-Stage</span> تبدأ من <span class="ltr">70–72 cm</span> ولن تحقق أقل ارتفاع <span class="ltr">58 cm</span> (شرط <span class="ltr">ADA</span>) ولا شوط الـ <span class="ltr">66 cm</span>.</li>
+      <li><strong>تأكد من وجود موتورين متزامنين وحساسات <span class="ltr">Hall + Anti-Collision™</span>:</strong> لمنع ميلان القرصة عند تحميل 3 أجهزة غير متساوية الوزن (حتى <span class="ltr">100–136 kg</span>) وحماية المريض.</li>
+      <li><strong>السلامة الكهربائية <span class="ltr">(PE Grounding)</span>:</strong> عند التجميع التزم بتوصيل ضفيرة التأريض <span class="ltr">(PE)</span> بين الكتيفتين والأرضي كما في اللوحة الهندسية <span class="ltr">AIT350W-MA-00</span>.</li>
+    </ul>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>Ref: Topcon AIT-350W Market Survey &bull; <span class="ltr">صفحة 1 من 2 &bull; جميع الروابط الكاملة بالصفحة 2</span></span>
+    <span>ملاحظة: الأسعار تقديرية استرشادية وتخضع لتغيرات سعر الصرف وتوافر المخزون ومصاريف الشحن والجمارك.</span>
+  </div>
+
+  <!-- ==================== PAGE 2: VERIFIED PURCHASE LINKS ==================== -->
+  <div class="page-2">
+
+    <!-- Page 2 Header Banner -->
+    <div class="header">
+      <div>
+        <h1>دليل روابط الشراء المباشرة والموردين الموثّقين <span class="ltr">(Verified Purchase Links)</span></h1>
+        <div class="sub">Egypt Local Stores (EGP) &bull; Global / OEM Import (USD) &bull; Topcon AIT-350W Medical &amp; Parts</div>
+      </div>
+      <div class="header-meta">
+        <strong>DOC: AIT350W-LINKS-02</strong>
+        Date: 2026-11-29<br/>
+        Page 2 / 2 &bull; Full URLs
+      </div>
+    </div>
+
+    <!-- Section 04: Egypt Local Stores -->
+    <div class="sec-title">
+      <span class="sec-badge">04 / EGYPT</span>
+      <span>الشراء من داخل مصر <span class="ltr">(Dual Motor — 3 Stages — EGP)</span></span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">المورّد والسعر المرجعي</th>
+          <th style="width: 74%;">المواصفات والرابط المباشر الكامل <span class="ltr">(اضغط للفتح)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="vendor-col">
+            <strong>FlakeTech Egypt</strong> <span class="muted ltr">(Double Motor)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill egp">~27,780+ ج.م</span>
+              <a class="buy-btn" href="https://www.flaketech.net/products/double-motor">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">3 مراحل، حمل <span class="ltr">125 kg</span>، مدى <span class="ltr">~58–123 cm</span> (الأقرب لمواصفاتك)، ضمان 7 سنوات</div>
+            <a class="full-url" href="https://www.flaketech.net/products/double-motor">https://www.flaketech.net/products/double-motor</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>Zan Setups</strong> <span class="muted ltr">(Brachi Double)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill egp">18.5k–24k ج.م</span>
+              <a class="buy-btn" href="https://zansetups.com/products/double-standing-motorized-desk">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">موتورين، حمل <span class="ltr">100 kg</span>، مدى <span class="ltr">60–126 cm</span> (شوط <span class="ltr">66 cm</span>)، 3 أوضاع ذاكرة + قفل أطفال</div>
+            <a class="full-url" href="https://zansetups.com/products/double-standing-motorized-desk">https://zansetups.com/products/double-standing-motorized-desk</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>Noon Egypt</strong> <span class="muted ltr">(FlexiSpot 3-Stage)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill egp">25k–30k+ ج.م</span>
+              <a class="buy-btn" href="https://www.noon.com/egypt-en/flexispot-standing-desk-dual-motor-3-stages-electric-stand-up-desk-180cmx75cm-height-adjustable-desk-home-office-desk-white-frame-white-desktop/ZBA2E43262FAE498E4378Z/p/">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">موتورين 3 مراحل، قرصة جاهزة <span class="ltr">180×75 cm</span>، توصيل محلي عبر نون مصر</div>
+            <a class="full-url" href="https://www.noon.com/egypt-en/flexispot-standing-desk-dual-motor-3-stages-electric-stand-up-desk-180cmx75cm-height-adjustable-desk-home-office-desk-white-frame-white-desktop/ZBA2E43262FAE498E4378Z/p/">https://www.noon.com/egypt-en/flexispot-standing-desk-dual-motor-3-stages-electric-stand-up-desk-180cmx75cm-height-adjustable-desk-home-office-desk-white-frame-white-desktop/ZBA2E43262FAE498E4378Z/p/</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>Arkan Furniture</strong> <span class="muted ltr">(Dual Motor)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill egp">27.2k–30k ج.م</span>
+              <a class="buy-btn" href="https://arkanfurniture.net/product-tag/dual-motor-desk/">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">مكاتب كهرباء موتورين، معارض القاهرة / مدينة نصر، ضمان وصيانة محلية</div>
+            <a class="full-url" href="https://arkanfurniture.net/product-tag/dual-motor-desk/">https://arkanfurniture.net/product-tag/dual-motor-desk/</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>ErgoDesk Egypt</strong> <span class="muted ltr">(Professional)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill egp">10.5k–17.6k ج.م</span>
+              <a class="buy-btn" href="https://www.ergodeskegypt.com/">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">فئة موتورين بأسعار اقتصادية، متاح تقسيط <span class="ltr">valU</span> (تأكد من توفر نسخة <span class="ltr">3-Stage</span>)</div>
+            <a class="full-url" href="https://www.ergodeskegypt.com/">https://www.ergodeskegypt.com/</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>MecaWorks Egypt</strong> <span class="muted ltr">(Motorized)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill egp">سعر بالموقع</span>
+              <a class="buy-btn" href="https://mecaworks.com/product/electric-height-adjustable-standing-desk-motorized-stand-desk-with-splicing-top-for-home-office/">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">مكتب كهربائي قابل لضبط الارتفاع، توريد محلي داخل مصر</div>
+            <a class="full-url" href="https://mecaworks.com/product/electric-height-adjustable-standing-desk-motorized-stand-desk-with-splicing-top-for-home-office/">https://mecaworks.com/product/electric-height-adjustable-standing-desk-motorized-stand-desk-with-splicing-top-for-home-office/</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Section 05: Global / OEM Import -->
+    <div class="sec-title">
+      <span class="sec-badge global">05 / GLOBAL</span>
+      <span>الشراء العالمي والاستيراد <span class="ltr">(شاسيه فقط / جملة OEM / طاولة صيني — USD)</span></span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">المصدر والسعر المرجعي</th>
+          <th style="width: 74%;">المواصفات والرابط المباشر الكامل <span class="ltr">(اضغط للفتح)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="vendor-col">
+            <strong>FlexiSpot E7</strong> <span class="muted ltr">(3-Stage)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill usd">$250–$400</span>
+              <a class="buy-btn global" href="https://www.flexispot.com/electric-height-adjustable-desk-3-stagec-leg-option-e7">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">المعيار العالمي المطابق: مدى <span class="ltr">58–124 cm</span>، 3 مراحل، حمل <span class="ltr">125–160 kg</span>، لوحة رقمية</div>
+            <a class="full-url global" href="https://www.flexispot.com/electric-height-adjustable-desk-3-stagec-leg-option-e7">https://www.flexispot.com/electric-height-adjustable-desk-3-stagec-leg-option-e7</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>VEVOR</strong> <span class="muted ltr">(Frame Only)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill usd">~$180–$280</span>
+              <a class="buy-btn global" href="https://eur.vevor.com/standing-desk-frame-c_42615/vevor-standing-desk-frame-dual-motor-electric-adjustable-100-180-cm-extension-length-3-memory-height-settings-stand-up-table-legs-sit-to-stand-desk-leg-riser-for-office-home-base-worksation-black-p_010586426099">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">شاسيه فقط بموتورين وعرض قابل للتمدد <span class="ltr">100–180 cm</span>، 3 أوضاع ذاكرة</div>
+            <a class="full-url global" href="https://eur.vevor.com/standing-desk-frame-c_42615/vevor-standing-desk-frame-dual-motor-electric-adjustable-100-180-cm-extension-length-3-memory-height-settings-stand-up-table-legs-sit-to-stand-desk-leg-riser-for-office-home-base-worksation-black-p_010586426099">https://eur.vevor.com/standing-desk-frame-c_42615/vevor-standing-desk-frame-dual-motor-electric-adjustable-100-180-cm-extension-length-3-memory-height-settings-stand-up-table-legs-sit-to-stand-desk-leg-riser-for-office-home-base-worksation-black-p_010586426099</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>Alibaba — Loctek OEM</strong>
+            <div class="vendor-meta-row">
+              <span class="price-pill usd">$85–$180</span>
+              <a class="buy-btn global" href="https://loctek.en.alibaba.com/productgrouplist-808095205/Dual_Motor.html">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">مصنع الشاسيهات الأصلي للجملة والـ <span class="ltr">OEM</span> (مناسب للاستيراد المباشر أو الكميات)</div>
+            <a class="full-url global" href="https://loctek.en.alibaba.com/productgrouplist-808095205/Dual_Motor.html">https://loctek.en.alibaba.com/productgrouplist-808095205/Dual_Motor.html</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>Made-in-China</strong> <span class="muted ltr">(3-Stage)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill usd">$85–$160</span>
+              <a class="buy-btn global" href="https://m.made-in-china.com/product/3-Stage-Dual-Motor-Electric-Standing-Desk-Frame-High-Loading-Capacity-Extended-Height-Range-2275810375.html">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">شاسيه 3 مراحل موتورين عالي الحمولة ومدى ارتفاع ممتد للاستيراد</div>
+            <a class="full-url global" href="https://m.made-in-china.com/product/3-Stage-Dual-Motor-Electric-Standing-Desk-Frame-High-Loading-Capacity-Extended-Height-Range-2275810375.html">https://m.made-in-china.com/product/3-Stage-Dual-Motor-Electric-Standing-Desk-Frame-High-Loading-Capacity-Extended-Height-Range-2275810375.html</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>Alibaba Ophthalmic</strong> <span class="muted ltr">(OEM)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill usd">$300–$800</span>
+              <a class="buy-btn global" href="https://hyvisionstar.en.alibaba.com/productgrouplist-815618619/Ophthalmic_Motorized_Table.html">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">طاولة عيون كهربائية طبية صيني تسليم المصنع <span class="ltr">(EXW/FOB)</span></div>
+            <a class="full-url global" href="https://hyvisionstar.en.alibaba.com/productgrouplist-815618619/Ophthalmic_Motorized_Table.html">https://hyvisionstar.en.alibaba.com/productgrouplist-815618619/Ophthalmic_Motorized_Table.html</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Section 06: Topcon AIT-350W Medical & Parts -->
+    <div class="sec-title">
+      <span class="sec-badge medical">06 / MEDICAL</span>
+      <span>الطاولة الطبية الأصلية <span class="ltr">Topcon AIT-350W</span> وقطع الغيار</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">المصدر والسعر المرجعي</th>
+          <th style="width: 74%;">المواصفات والرابط المباشر الكامل <span class="ltr">(اضغط للفتح)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="vendor-col">
+            <strong>Topcon Healthcare</strong> <span class="muted ltr">(New)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill med">$1.5k–$4k+</span>
+              <a class="buy-btn medical" href="https://topconhealthcare.com/products/tables/">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">الموقع الرسمي للشركة المصنعة لطلب عرض سعر رسمي للطاولات الجديدة</div>
+            <a class="full-url medical" href="https://topconhealthcare.com/products/tables/">https://topconhealthcare.com/products/tables/</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>OphthalmologyWeb</strong>
+            <div class="vendor-meta-row">
+              <span class="price-pill med">Quote / مواصفات</span>
+              <a class="buy-btn medical" href="https://www.ophthalmologyweb.com/5736-Instrument-Tables/51074-AIT-350W-Adjustable-Instrument-Table/?ppim=51074_0">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">الصفحة المرجعية لمواصفات الطاولة وطلب التسعير من الموزعين المعتمدين</div>
+            <a class="full-url medical" href="https://www.ophthalmologyweb.com/5736-Instrument-Tables/51074-AIT-350W-Adjustable-Instrument-Table/?ppim=51074_0">https://www.ophthalmologyweb.com/5736-Instrument-Tables/51074-AIT-350W-Adjustable-Instrument-Table/?ppim=51074_0</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>DOTmed</strong> <span class="muted ltr">(Used)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill med">~$800–$1,500</span>
+              <a class="buy-btn medical" href="https://www.dotmed.com/listing/ophthalmology-general/topcon/ait-350w/topcon-ait-350w-wheelchair-accessible-instrument-table/5217163">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">سوق المعدات الطبية المستعملة والمجددة (إعلان طاولة <span class="ltr">AIT-350W</span> مطابقة)</div>
+            <a class="full-url medical" href="https://www.dotmed.com/listing/ophthalmology-general/topcon/ait-350w/topcon-ait-350w-wheelchair-accessible-instrument-table/5217163">https://www.dotmed.com/listing/ophthalmology-general/topcon/ait-350w/topcon-ait-350w-wheelchair-accessible-instrument-table/5217163</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="vendor-col">
+            <strong>Premier Ophthalmic</strong> <span class="muted ltr">(Part)</span>
+            <div class="vendor-meta-row">
+              <span class="price-pill med">~$525 MSRP</span>
+              <a class="buy-btn medical" href="https://premierop.com/topcon-table-350w-ait-control-unit-120v/">فتح الرابط &#8599;</a>
+            </div>
+          </td>
+          <td class="spec-url-cell">
+            <div class="spec-line">وحدة التحكم الأصلية <span class="ltr">120V</span> كقطعة غيار (<span class="ltr">AIT-350W Control Unit</span>)</div>
+            <a class="full-url medical" href="https://premierop.com/topcon-table-350w-ait-control-unit-120v/">https://premierop.com/topcon-table-350w-ait-control-unit-120v/</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Bottom Buyer Checklist Box -->
+    <div class="alert-box">
+      <div class="alert-title">&#9745; قائمة التحقق السريعة قبل إتمام الطلب:</div>
+      <ul class="alert-list">
+        <li>تأكد من كون الشاسيه <span class="ltr"><strong>3-Stage</strong></span> وليس <span class="ltr"><strong>2-Stage</strong></span> لتحقيق أقل ارتفاع <span class="ltr">58 cm</span> وشوط <span class="ltr">66 cm</span>.</li>
+        <li>اطلب تسعيرة <strong>الشاسيه فقط <span class="ltr">(Frame Only)</span></strong> عند الرغبة في تركيب قرصة طبية <span class="ltr">1499×686 mm</span> بمقاس <span class="ltr">AIT-350W</span>.</li>
+        <li>تأكد من الجهد الكهربائي <span class="ltr"><strong>220V / 50Hz</strong></span> للعمل مباشرة في مصر (تجنّب إصدارات <span class="ltr">120V</span> الأمريكية دون محول مناسب).</li>
+      </ul>
+    </div>
+
+    <!-- Page 2 Footer -->
+    <div class="footer">
+      <span class="ltr">Ref: AIT-350W Verified Supplier Directory &bull; Full clickable https:// URLs ready for mobile &amp; desktop</span>
+      <span>صفحة 2 من 2</span>
+    </div>
+
+  </div>
+
+</body>
+</html>
